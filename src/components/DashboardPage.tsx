@@ -407,8 +407,8 @@ const modulesData: Record<Grade, ModuleCard[]> = {
       title: 'Fisika',
       category: 'MIPA',
       slug: 'fisika',
-      description: 'Listrik statis, arus & medan magnet, gelombang elektromagnetik, dan optik.',
-      moduleCount: 12,
+      description: 'Listrik statis & dinamis, kemagnetan, arus AC, gelombang EM, elektronika, relativitas, kuantum, dan fisika inti.',
+      moduleCount: 29,
       status: 'Ready',
       iconName: 'Atom',
       colorTheme: {

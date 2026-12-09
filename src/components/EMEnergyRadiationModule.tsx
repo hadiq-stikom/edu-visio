@@ -320,7 +320,7 @@ export default function EMEnergyRadiationModule() {
 
               <div className="bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-xl border border-indigo-100 dark:border-indigo-900/50 space-y-3">
                 <div>
-                  <div className="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider mb-1">Frekuensi Fototon</div>
+                  <div className="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider mb-1">Frekuensi Foton</div>
                   <div className="font-mono text-xl font-bold text-gray-900 dark:text-white">
                     {formatSci(frequency)} Hz
                   </div>

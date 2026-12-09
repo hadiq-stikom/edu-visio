@@ -133,7 +133,7 @@ export default function RelativisticVelocityModule() {
                 </span>
               </div>
               <p className="text-fuchsia-100 text-sm mb-4 leading-relaxed">
-                Buktekan bahwa alam semesta melarang kita melebihi kecepatan cahaya. Atur kedua kecepatan menjadi <strong className="text-white text-lg bg-white/20 px-2 py-0.5 rounded">1.0c</strong> (maksimal) dan lihat hasilnya!
+                Buktikan bahwa alam semesta melarang kita melebihi kecepatan cahaya. Atur kedua kecepatan menjadi <strong className="text-white text-lg bg-white/20 px-2 py-0.5 rounded">1.0c</strong> (maksimal) dan lihat hasilnya!
               </p>
             </div>
           </div>

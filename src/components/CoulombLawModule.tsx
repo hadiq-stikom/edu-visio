@@ -71,7 +71,7 @@ export default function CoulombLawModule() {
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300 text-xs font-bold uppercase tracking-wider mb-3">
             <Magnet className="h-3.5 w-3.5" /> Bab 1: Listrik Statis
           </span>
-          <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">Hukum Coulomb & Medan Listrik</h2>
+          <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">Gaya Listrik &amp; Hukum Coulomb</h2>
           <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm leading-relaxed mb-4">
             Bereksperimenlah dengan dua buah partikel bermuatan. Amati bagaimana jarak (r) dan besar muatan (q) memengaruhi gaya (F) interaksi di antara keduanya!
           </p>
@@ -139,7 +139,7 @@ export default function CoulombLawModule() {
             )}
 
             <div className="z-10 w-full relative h-48 flex items-center justify-center">
-               <svg width={width} height="200" className="overflow-visible">
+               <svg viewBox={`0 0 ${width} 200`} className="w-full max-w-[600px] h-auto overflow-visible">
                  {/* Distance indicator */}
                  <line x1={x1} y1="160" x2={x2} y2="160" stroke="#9ca3af" strokeWidth="2" strokeDasharray="5,5" />
                  <text x={cx} y="180" fill="#9ca3af" fontSize="14" textAnchor="middle" fontWeight="bold">r = {r} satuan</text>
@@ -160,7 +160,7 @@ export default function CoulombLawModule() {
                          points={isAttractive ? `${forceVectorLength},0 ${forceVectorLength-10},-5 ${forceVectorLength-10},5` : `${-forceVectorLength},0 ${-forceVectorLength+10},-5 ${-forceVectorLength+10},5`} 
                          fill="#f43f5e" 
                        />
-                       <text x={isAttractive ? forceVectorLength/2 : -forceVectorLength/2} y="-15" fill="#f43f5e" fontSize="12" textAnchor="middle" fontWeight="bold">F</text>
+                       <text x={isAttractive ? forceVectorLength/2 : -forceVectorLength/2} y="-15" fill="#f43f5e" fontSize="12" textAnchor="middle" fontWeight="bold">F₁₂</text>
                      </g>
                      
                      {/* Vector on Q2 */}
@@ -174,7 +174,7 @@ export default function CoulombLawModule() {
                          points={isAttractive ? `${-forceVectorLength},0 ${-forceVectorLength+10},-5 ${-forceVectorLength+10},5` : `${forceVectorLength},0 ${forceVectorLength-10},-5 ${forceVectorLength-10},5`} 
                          fill="#f43f5e" 
                        />
-                       <text x={isAttractive ? -forceVectorLength/2 : forceVectorLength/2} y="-15" fill="#f43f5e" fontSize="12" textAnchor="middle" fontWeight="bold">F</text>
+                       <text x={isAttractive ? -forceVectorLength/2 : forceVectorLength/2} y="-15" fill="#f43f5e" fontSize="12" textAnchor="middle" fontWeight="bold">F₂₁</text>
                      </g>
                    </>
                  )}
@@ -210,7 +210,7 @@ export default function CoulombLawModule() {
               ) : (
                 <span> 
                   Muatan q₁ ({q1 > 0 ? 'Positif' : 'Negatif'}) dan q₂ ({q2 > 0 ? 'Positif' : 'Negatif'}) adalah {q1 * q2 > 0 ? 'sejenis, sehingga mereka saling menolak' : 'berbeda jenis, sehingga mereka saling menarik'}.
-                  Jika kamu mengubah jarak r dari {r} ke angka lain, panjang panah gaya akan berubah secara eksponensial kuadrat!
+                  Jika kamu mengubah jarak r dari {r} ke angka lain, panjang panah gaya akan berubah secara kuadrat terbalik (1/r²)!
                 </span>
               )}
             </div>

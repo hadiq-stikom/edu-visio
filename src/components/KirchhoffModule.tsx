@@ -106,7 +106,38 @@ export default function KirchhoffModule({ mode = 'basic' }: { mode?: 'basic' | '
             >
               <BookOpen className="h-4 w-4" /> Baca Teori Singkat
             </button>
+            <button
+              onClick={() => setShowExamples(!showExamples)}
+              className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-semibold rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+            >
+              {showExamples ? 'Sembunyikan Contoh Soal' : 'Tampilkan Contoh Soal'}
+            </button>
           </div>
+
+          {showExamples && (
+            <div className="mt-4 p-5 bg-white dark:bg-gray-800/80 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm animate-in fade-in slide-in-from-top-2">
+              <h4 className="font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                📝 Contoh Kasus
+              </h4>
+              <div className="text-sm text-gray-600 dark:text-gray-300 space-y-4">
+                {isBasic ? (
+                  <div className="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-lg">
+                    <p className="font-semibold text-gray-800 dark:text-gray-200 mb-1">Kasus Kirchhoff I: Arus Percabangan</p>
+                    <p className="mb-2">Dua cabang membawa arus masuk I₁ = 2 A dan I₂ = 3 A menuju satu simpul. Jika cabang keluar pertama membawa I₃ = 4 A, berapa arus pada cabang keluar kedua (I₄)?</p>
+                    <p className="font-semibold text-indigo-700 dark:text-indigo-400 mb-1">Penyelesaian:</p>
+                    <p>ΣI_masuk = ΣI_keluar → 2 + 3 = 4 + I₄ → I₄ = 5 - 4 = <strong>1 Ampere</strong>.</p>
+                  </div>
+                ) : (
+                  <div className="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-lg">
+                    <p className="font-semibold text-gray-800 dark:text-gray-200 mb-1">Kasus Kirchhoff II: Loop Dua Baterai Berlawanan</p>
+                    <p className="mb-2">Baterai V₁ = 12 V mendorong searah jarum jam dan V₂ = 6 V melawan arahnya dalam loop berhambatan R = 2 Ω. Hitung arus loop!</p>
+                    <p className="font-semibold text-purple-700 dark:text-purple-400 mb-1">Penyelesaian:</p>
+                    <p>I = (V₁ - V₂) / R = (12 - 6) / 2 = <strong>3 Ampere</strong> searah jarum jam.</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
         
         <div className={`flex flex-col items-center justify-center border rounded-2xl p-4 min-w-[150px] shadow-sm shrink-0 ${isBasic ? 'bg-indigo-50 border-indigo-200 dark:bg-indigo-950/40 dark:border-indigo-900/50' : 'bg-purple-50 border-purple-200 dark:bg-purple-950/40 dark:border-purple-900/50'}`}>

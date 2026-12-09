@@ -251,7 +251,7 @@ export default function RadioactivityModule() {
               <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
                 <div className="text-sm font-bold text-slate-600 dark:text-slate-400 mb-2 border-b border-slate-200 dark:border-slate-700 pb-2 text-center">Rumus Peluruhan</div>
                 <div className="text-center font-mono py-2 flex flex-col items-center">
-                  <span className="text-xs text-gray-500 mb-1">N = N&lt;sub&gt;0&lt;/sub&gt; &times; (1/2)&lt;sup&gt;t/T&lt;/sup&gt;</span>
+                  <span className="text-xs text-gray-500 mb-1">N = N<sub>0</sub> &times; (1/2)<sup>t/T</sup></span>
                 </div>
               </div>
             </div>

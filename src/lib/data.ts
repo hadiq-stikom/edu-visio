@@ -243,7 +243,7 @@ export const SUBJECTS: Subject[] = [
       ]},
       { id: 'fis12-bab4', title: 'Bab 4: Arus Bolak-Balik', topics: [
         { id: 'fis12-4-1', title: 'Persamaan AC & Rangkaian R', description: 'Arus/tegangan AC, nilai efektif (RMS), dan puncak.', duration: '3 JP', difficulty: 'Sedang', hasSimulation: true, simulationType: 'ac-equation-r' },
-        { id: 'fis12-4-2', title: 'Rangkaian RLC Seri', description: 'Reaktansi indiktor, kapasitor, impedansi, dan diagram phasor.', duration: '3 JP', difficulty: 'Sulit', hasSimulation: true, simulationType: 'rlc-series' },
+        { id: 'fis12-4-2', title: 'Rangkaian RLC Seri', description: 'Reaktansi induktor, kapasitor, impedansi, dan diagram fasor.', duration: '3 JP', difficulty: 'Sulit', hasSimulation: true, simulationType: 'rlc-series' },
         { id: 'fis12-4-3', title: 'Resonansi & Daya AC', description: 'Frekuensi resonansi dan daya disipasi AC.', duration: '3 JP', difficulty: 'Sedang', hasSimulation: true, simulationType: 'ac-resonance-power' },
       ]},
       { id: 'fis12-bab5', title: 'Bab 5: Gelombang Elektromagnetik', topics: [

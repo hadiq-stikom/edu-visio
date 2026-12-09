@@ -4,8 +4,10 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { SUBJECTS, Subject } from '@/lib/data';
-import { ArrowLeft, PlayCircle, Clock, ChevronDown } from 'lucide-react';
+import { ArrowLeft, PlayCircle, Clock, ChevronDown, BookOpen, CheckCircle2, Compass } from 'lucide-react';
 import { Header, Footer } from '@/components/Navigation';
+import { useUser } from '@/contexts/UserContext';
+import { isPhysics12Simulation } from '@/lib/physics12-content';
 
 const GRADE_MAP: Record<string, string> = {
   '10': 'Kelas 10',
@@ -26,6 +28,7 @@ function resolveSubject(slug: string): { subject: Subject | undefined; gradeLabe
 export default function SubjectPage() {
   const { slug } = useParams();
   const { subject, gradeLabel } = resolveSubject(slug as string);
+  const { completedModules, isMounted } = useUser();
   const storageKey = `openChapters_${slug}`;
 
   const [openChapters, setOpenChapters] = useState<Record<string, boolean>>({});
@@ -105,6 +108,62 @@ export default function SubjectPage() {
             <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl">{subject.description}</p>
           </div>
 
+          {subject.id === 'fis-12' && (() => {
+            const allTopicTypes = subject.chapters.flatMap((c) =>
+              c.topics.map((t) => t.simulationType).filter((t): t is string => Boolean(t))
+            );
+            const completedCount = isMounted
+              ? allTopicTypes.filter((t) => completedModules.includes(t)).length
+              : 0;
+            const progressPct = allTopicTypes.length > 0
+              ? Math.round((completedCount / allTopicTypes.length) * 100)
+              : 0;
+
+            return (
+              <div className="mb-8 bg-white dark:bg-gray-900 rounded-2xl border border-purple-200 dark:border-purple-900/50 p-6 shadow-sm space-y-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-1">
+                      <Compass className="h-4 w-4" /> Alur Belajar Terpadu Fisika Kelas 12
+                    </div>
+                    <h2 className="text-lg font-extrabold text-gray-900 dark:text-white">
+                      Pahami Teori Dulu, Buktikan dengan Simulasi, Lalu Uji Pemahaman
+                    </h2>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                      Setiap topik kini dilengkapi penjelasan konsep, analogi sehari-hari, bedah rumus, misi eksperimen di simulasi, contoh soal bertahap, dan kuis pemahaman.
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-800/50 rounded-xl px-4 py-3 min-w-[190px] shrink-0">
+                    <div className="text-xs font-bold text-purple-700 dark:text-purple-300 mb-1">
+                      Progres Penguasaan Materi
+                    </div>
+                    <div className="text-xl font-black text-purple-700 dark:text-purple-300">
+                      {completedCount} / {allTopicTypes.length} Topik
+                    </div>
+                    <div className="w-full h-2 bg-purple-200 dark:bg-purple-900 rounded-full mt-2 overflow-hidden">
+                      <div
+                        className="h-full bg-purple-600 dark:bg-purple-400 rounded-full transition-all duration-300"
+                        style={{ width: `${progressPct}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-gray-100 dark:border-gray-800 text-xs">
+                  <div className="p-3 rounded-xl bg-purple-50/70 dark:bg-purple-950/20 text-purple-900 dark:text-purple-200">
+                    <strong>1. Listrik &amp; Magnet (Bab 1–4):</strong> Listrik Statis, Arus Searah, Kemagnetan, dan Arus Bolak-Balik.
+                  </div>
+                  <div className="p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/20 text-sky-900 dark:text-sky-200">
+                    <strong>2. Gelombang &amp; Digital (Bab 5–6):</strong> Gelombang Elektromagnetik, Semikonduktor, dan Gerbang Logika.
+                  </div>
+                  <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 text-amber-900 dark:text-amber-200">
+                    <strong>3. Fisika Modern (Bab 7–9):</strong> Relativitas Khusus, Gejala Kuantum, serta Fisika Inti &amp; Radioaktivitas.
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
           <div className="space-y-4">
             {subject.chapters.map((chapter) => {
               const isOpen = openChapters[chapter.id] ?? false;
@@ -126,28 +185,61 @@ export default function SubjectPage() {
 
                   {isOpen && (
                     <div className="px-5 pb-5 space-y-4">
-                      {chapter.topics.map((topic) => (
-                        <div key={topic.id} className="bg-gray-50 dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                          <div className="flex-1">
-                            <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-1">{topic.title}</h3>
-                            <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">{topic.description}</p>
-                            <div className="flex items-center gap-4 text-xs text-gray-400">
-                              <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {topic.duration}</span>
-                              <span className="bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-2 py-0.5 rounded">{topic.difficulty}</span>
-                            </div>
-                          </div>
+                      {chapter.topics.map((topic) => {
+                        const hasPhysics12Lesson = Boolean(
+                          topic.simulationType && isPhysics12Simulation(topic.simulationType)
+                        );
+                        const isDone = Boolean(
+                          isMounted && topic.simulationType && completedModules.includes(topic.simulationType)
+                        );
 
-                          {topic.hasSimulation ? (
-                            <Link href={`/simulation/${topic.simulationType}`} className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-all whitespace-nowrap border border-transparent shadow-sm dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30 dark:hover:bg-emerald-500/20 dark:shadow-none">
-                              <PlayCircle className="h-4 w-4" /> Mulai Simulasi
-                            </Link>
-                          ) : (
-                            <span className="text-sm text-gray-400 font-medium px-4 py-2.5 border border-dashed border-gray-300 dark:border-gray-700 rounded-xl whitespace-nowrap">
-                              Hanya Teks
-                            </span>
-                          )}
-                        </div>
-                      ))}
+                        return (
+                          <div key={topic.id} className="bg-gray-50 dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div className="flex-1">
+                              <div className="flex flex-wrap items-center gap-2 mb-1">
+                                <h3 className="text-base font-semibold text-gray-900 dark:text-white">{topic.title}</h3>
+                                {isDone && (
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+                                    <CheckCircle2 className="h-3 w-3" /> Selesai
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">{topic.description}</p>
+                              <div className="flex items-center gap-4 text-xs text-gray-400">
+                                <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {topic.duration}</span>
+                                <span className="bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-2 py-0.5 rounded">{topic.difficulty}</span>
+                              </div>
+                            </div>
+
+                            {topic.hasSimulation ? (
+                              hasPhysics12Lesson ? (
+                                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                                  <Link
+                                    href={`/simulation/${topic.simulationType}?tab=materi`}
+                                    className="flex items-center gap-2 bg-purple-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-purple-700 transition-all whitespace-nowrap shadow-sm dark:bg-purple-500/20 dark:text-purple-300 dark:border dark:border-purple-500/30 dark:hover:bg-purple-500/30"
+                                  >
+                                    <BookOpen className="h-4 w-4" /> Pelajari Materi
+                                  </Link>
+                                  <Link
+                                    href={`/simulation/${topic.simulationType}?tab=simulasi`}
+                                    className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-all whitespace-nowrap border border-transparent shadow-sm dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30 dark:hover:bg-emerald-500/20 dark:shadow-none"
+                                  >
+                                    <PlayCircle className="h-4 w-4" /> Simulasi
+                                  </Link>
+                                </div>
+                              ) : (
+                                <Link href={`/simulation/${topic.simulationType}`} className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-all whitespace-nowrap border border-transparent shadow-sm dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30 dark:hover:bg-emerald-500/20 dark:shadow-none">
+                                  <PlayCircle className="h-4 w-4" /> Mulai Simulasi
+                                </Link>
+                              )
+                            ) : (
+                              <span className="text-sm text-gray-400 font-medium px-4 py-2.5 border border-dashed border-gray-300 dark:border-gray-700 rounded-xl whitespace-nowrap">
+                                Hanya Teks
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
